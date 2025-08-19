@@ -1,3 +1,12 @@
+MODEL=$(echo -n "$TARGET_FIRMWARE" | cut -d "/" -f 1)
+REGION=$(echo -n "$TARGET_FIRMWARE" | cut -d "/" -f 2)
+
+if ! grep -q "Camera End" "$WORK_DIR/vendor/ueventd.rc"; then
+    echo -e "\n" >> "$WORK_DIR/vendor/ueventd.rc"
+    cat "$SRC_DIR/target/gts7xlwifi/patches/camera/ueventd" >> "$WORK_DIR/vendor/ueventd.rc"
+fi
+
+
 BLOBS_LIST="
 system/lib/libFrucPSVTLib.so
 system/lib/libSemanticMap_v1.camera.samsung.so
@@ -67,6 +76,7 @@ system/lib64/libUltraWideDistortionCorrection.camera.samsung.so
 system/lib64/libWideDistortionCorrection.camera.samsung.so
 system/lib64/libhumantracking_util.camera.samsung.so
 system/lib64/libtensorflowLite.dynamic_viewing.camera.samsung.so
+system/lib64/libHpr_RecGAE_cvFeature_v1.0.camera.samsung.so
 "
 
 for blob in $BLOBS_LIST

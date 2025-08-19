@@ -35,8 +35,17 @@ ADD_TO_WORK_DIR "a52sxqxx" "vendor" "bin/hw/wpa_supplicant" 0 2000 755 "u:object
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Adding HIDL face biometrics libs"
-ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/android.hardware.biometrics.face@1.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/vendor.samsung.hardware.biometrics.face@2.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
+#ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/android.hardware.biometrics.face@1.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
+#ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib/vendor.samsung.hardware.biometrics.face@2.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "vendor/lib/android.hardware.biometrics.face-V2-ndk.so" 0 0 644 "u:object_r:vendor_lib_file:s0"
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "vendor/lib/vendor.samsung.hardware.biometrics.face-V3-ndk.so" 0 0 644 "u:object_r:vendor_lib_file:s0"
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "vendor/lib64/android.hardware.biometrics.face-V2-ndk.so" 0 0 644 "u:object_r:vendor_lib_file:s0"
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "vendor/lib64/vendor.samsung.hardware.biometrics.face-V3-ndk.so" 0 0 644 "u:object_r:vendor_lib_file:s0"
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "vendor/etc/init/face-default-sec.rc" 0 0 644 "u:object_r:vendor_configs_file:s0"
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "vendor/bin/hw/vendor.samsung.hardware.biometrics.face-service" 0 0 644 "u:object_r:hal_face_default_exec:s0"
+
+
+
 LOG_STEP_OUT
 
 DELETE_FROM_WORK_DIR "system" "system/lib/android.hardware.security.keymint-V2-ndk.so"
